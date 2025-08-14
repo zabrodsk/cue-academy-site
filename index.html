@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prompt Academy</title>
+  <meta name="description" content="Practice AI prompt engineering with interactive lessons, daily challenges, XP and streaks.">
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --panel:#ffffff;
+      --ink:#0b1020;
+      --muted:#607083;
+      --line:#e6e8f0;
+      --primary:#3b82f6;
+      --success:#22c55e;
+    }
+    body.dark{
+      --bg:#0b1220;
+      --panel:#0f1628;
+      --ink:#e6edf3;
+      --muted:#9fb0c3;
+      --line:#223047;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:20px;}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:10px 0;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;}
+    .logo{width:28px;height:28px;border-radius:6px;background:conic-gradient(from 200deg at 50% 50%, var(--primary), var(--success));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;transition:transform .2s ease;}
+    .brand:hover .logo{transform:translateX(3px);}
+    .nav-links{display:flex;gap:16px;align-items:center;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-weight:600;}
+    .btn.primary{background:var(--success);border-color:var(--success);color:#062812;}
+    .btn.icon{padding:8px;}
+    /* Sections */
+    section{padding:40px 0;border-top:1px solid var(--line);}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+    .hero h1{font-size:48px;margin:0 0 12px;line-height:1.1;}
+    .hero .sub{font-size:18px;color:var(--muted);max-width:600px;}
+    .cta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;}}
+    /* Lessons */
+    .tabs{display:flex;gap:8px;margin-bottom:12px;}
+    .tab{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;font-size:14px;}
+    .tab.active{background:var(--primary);color:white;border-color:var(--primary);}
+    .lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+    .lesson-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;}
+    .lesson-card h4{margin:0 0 6px;font-size:18px;}
+    .lesson-card .small{font-size:12px;color:var(--muted);}
+    /* Prototype */
+    .proto-wrap{display:grid;grid-template-columns:280px 1fr;gap:20px;}
+    @media(max-width:900px){.proto-wrap{grid-template-columns:1fr;}}
+    .sidebar{position:sticky;top:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;}
+    .progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px;margin-bottom:16px;}
+    .bar{height:100%;background:linear-gradient(90deg,var(--success),var(--primary));width:0%;transition:width .3s;}
+    .lesson-section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;}
+    .lesson-section textarea{width:100%;height:120px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);}
+    .output-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:120px;white-space:pre-wrap;}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--ink);font-size:12px;margin-right:6px;margin-top:4px;}
+    ul.explain{padding-left:18px;}
+    ul.explain li{margin-bottom:4px;font-size:14px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand"><div class="logo">›</div> Prompt Academy</div>
+      <div class="nav-links">
+        <a href="#/" class="nav-link">Home</a>
+        <a href="#/lessons" class="nav-link">Lessons</a>
+        <a href="#/pricing" class="nav-link">Pricing</a>
+        <button id="themeToggle" class="btn icon" aria-label="Toggle theme">🌓</button>
+        <a href="#/prototype" class="btn primary">Start free</a>
+      </div>
+    </nav>
+  </div>
+  <!-- Home route -->
+  <main id="route-home">
+    <div class="container">
+      <section class="hero" style="border-top:none;">
+        <div>
+          <h1>Master AI prompting in minutes a day</h1>
+          <div class="sub">Practice prompt engineering with short drills, instant feedback, and XP. Build habits and get reliable outputs.</div>
+          <div class="cta">
+            <a class="btn primary" href="#/prototype">Start a challenge</a>
+            <a class="btn" href="#/lessons">Browse lessons</a>
+          </div>
+        </div>
+        <div>
+          <div class="lesson-section">
+            <div class="small">Example task</div>
+            <p><strong>Write a numbered list of three benefits of daily walking.</strong></p>
+            <p class="small">Constraints: exactly 3 items, no extra prose.</p>
+            <pre class="output-box">1) Improves cardiovascular health
+2) Boosts mood and reduces stress
+3) Supports weight management</pre>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="lesson-grid">
+          <div class="lesson-card">
+            <h4>Learn fast</h4>
+            <div class="small">Short drills + instant feedback. Know what to change and why.</div>
+          </div>
+          <div class="lesson-card">
+            <h4>Build habits</h4>
+            <div class="small">Streaks and XP make practice enjoyable — not a chore.</div>
+          </div>
+          <div class="lesson-card">
+            <h4>Get reliable outputs</h4>
+            <div class="small">Master format and tone to get the output you need, every time.</div>
+          </div>
+        </div>
+      </section>
+      <footer style="padding:20px 0;color:var(--muted);">© Prompt Academy</footer>
+    </div>
+  </main>
+  <!-- Lessons route -->
+  <main id="route-lessons" style="display:none;">
+    <div class="container">
+      <h2>Lessons</h2>
+      <div class="sub">Filter by level and explore sample lessons.</div>
+      <div class="tabs" id="levelTabs">
+        <div class="tab active" data-level="all">All</div>
+        <div class="tab" data-level="beginner">Beginner</div>
+        <div class="tab" data-level="intermediate">Intermediate</div>
+        <div class="tab" data-level="advanced">Advanced</div>
+      </div>
+      <div class="lesson-grid" id="lessonGrid">
+        <!-- cards inserted via JS -->
+      </div>
+    </div>
+  </main>
+  <!-- Pricing route -->
+  <main id="route-pricing" style="display:none;">
+    <div class="container">
+      <h2>Pricing</h2>
+      <div class="sub">Start free, upgrade when you need more.</div>
+      <div class="lesson-grid">
+        <div class="lesson-card">
+          <h4>Free</h4>
+          <div class="small">Daily challenge, beginner lessons, local XP</div>
+          <p><a class="btn primary" href="#/prototype">Start</a></p>
+        </div>
+        <div class="lesson-card">
+          <h4>Pro</h4>
+          <div class="small">All levels, review mode, semantic scoring</div>
+          <p><a class="btn primary" href="#">Coming soon</a></p>
+        </div>
+        <div class="lesson-card">
+          <h4>Teams</h4>
+          <div class="small">Assignments, dashboards, custom scenarios</div>
+          <p><a class="btn" href="#">Contact</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Prototype route -->
+  <main id="route-prototype" style="display:none;">
+    <div class="container">
+      <div class="proto-wrap">
+        <div class="sidebar">
+          <div><strong>🔥 Streak:</strong> <span id="streak">0</span> days</div>
+          <div><strong>⭐ Level:</strong> <span id="level">1</span></div>
+          <div><strong>XP:</strong> <span id="xp">0</span></div>
+          <div class="progress"><div class="bar" id="progressBar"></div></div>
+          <div style="font-size:14px;color:var(--muted);text-transform:uppercase;margin-top:10px">Lessons</div>
+          <ul id="lessonList" style="list-style:none;padding:0;margin:10px 0;"></ul>
+        </div>
+        <div>
+          <div class="lesson-section" id="lessonDetails">
+            <div style="font-size:14px;color:var(--muted);text-transform:uppercase">Task</div>
+            <h3 id="taskTitle"></h3>
+            <p id="taskDesc" style="color:var(--muted)"></p>
+            <div id="constraintsArea"></div>
+          </div>
+          <div class="lesson-section">
+            <div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:14px;color:var(--muted);text-transform:uppercase">Your prompt</span>
+              <span style="font-size:12px;color:var(--muted)">Ctrl/Cmd+Enter to run</span>
+            </div>
+            <textarea id="promptInput" placeholder="Write your prompt here..."></textarea>
+            <div style="margin-top:10px;display:flex;gap:10px;">
+              <button class="btn" id="runBtn">Run</button>
+              <button class="btn primary" id="scoreBtn">Score</button>
+            </div>
+          </div>
+          <div class="lesson-section" style="display:flex;gap:12px;align-items:stretch;">
+            <div style="flex:1">
+              <div class="small" style="text-transform:uppercase;color:var(--muted)">Model output</div>
+              <div class="output-box" id="modelOutput"></div>
+            </div>
+            <div style="flex:1">
+              <div class="small" style="text-transform:uppercase;color:var(--muted)">Gold output</div>
+              <div class="output-box" id="goldOutput" style="color:#eab308"></div>
+            </div>
+          </div>
+          <div class="lesson-section">
+            <div class="row" style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;color:var(--muted);text-transform:uppercase">Score</span>
+            </div>
+            <div id="scoreLine" style="font-size:22px;font-weight:bold;margin-top:6px;">—</div>
+            <ul id="explainList" class="explain"></ul>
+            <div style="margin-top:10px;display:flex;gap:10px;">
+              <button class="btn" id="resetBtn">Reset</button>
+              <button class="btn primary" id="nextBtn">Next ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Theme toggle
+    (function(){
+      const key='prompt_theme';
+      if(localStorage.getItem(key)==='dark') document.body.classList.add('dark');
+      document.getElementById('themeToggle').addEventListener('click',()=>{
+        document.body.classList.toggle('dark');
+        localStorage.setItem(key, document.body.classList.contains('dark')?'dark':'light');
+      });
+    })();
+    // Router
+    const routes=['/','/lessons','/pricing','/prototype'];
+    function show(route){
+      document.getElementById('route-home').style.display='none';
+      document.getElementById('route-lessons').style.display='none';
+      document.getElementById('route-pricing').style.display='none';
+      document.getElementById('route-prototype').style.display='none';
+      if(route==='/'|| route==='') document.getElementById('route-home').style.display='block';
+      if(route==='/lessons') document.getElementById('route-lessons').style.display='block';
+      if(route==='/pricing') document.getElementById('route-pricing').style.display='block';
+      if(route==='/prototype') document.getElementById('route-prototype').style.display='block';
+    }
+    function parseRoute(){const h=location.hash||'#/';const r=h.slice(1);return routes.includes(r)?r:'/';}
+    window.addEventListener('hashchange',()=>{show(parseRoute());});
+    show(parseRoute());
+    // Lesson data
+    const lessons=[
+      {id:'b1',level:'beginner',title:'List format response',task:'Numbered list of 3 benefits of daily walking.',constraints:['Numbered list','Exactly 3 items','No extra prose'], starter:'Tell me benefits of daily walking.', gold:'1) Improves cardiovascular health\n2) Boosts mood and reduces stress\n3) Supports weight management'},
+      {id:'b2',level:'beginner',title:'Medieval bard: brew coffee',task:'Answer as a medieval bard describing coffee brewing.',constraints:['Role: medieval bard','Vivid tone','2–4 lines'], starter:'Explain coffee brewing.', gold:'Hear ye! Grind the beans, fair and fine.\nHeat water till it dances divine.\nLet it steep—dark gold in your cup.\nSip the dawn; let courage rise up!'},
+      {id:'b3',level:'beginner',title:'JSON-only output',task:'Respond with JSON only, 3-step plan.',constraints:['JSON only','Key: steps','No commentary'], starter:'Give me a plan to tidy my desk.', gold:'{"steps":["Sort papers into keep/recycle","Organize cables","Wipe surface and arrange items"]}'},
+    ];
+    // Render lessons grid
+    function renderLessons(){
+      const grid=document.getElementById('lessonGrid');
+      if(!grid) return;
+      const active=document.querySelector('.tabs .tab.active').dataset.level;
+      grid.innerHTML='';
+      lessons.filter(l=>active==='all'||l.level===active).forEach(l=>{
+        const card=document.createElement('div');card.className='lesson-card';
+        card.innerHTML=`<h4>${l.title}</h4><div class='small'>${l.level} · ${l.constraints.join(' / ')}</div><p><a class='btn' href='#/prototype' data-id='${l.id}'>Open ▶</a></p>`;
+        grid.appendChild(card);
+      });
+    }
+    document.getElementById('levelTabs').addEventListener('click',(e)=>{
+      if(e.target.classList.contains('tab')){
+        document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+        e.target.classList.add('active');
+        renderLessons();
+      }
+    });
+    renderLessons();
+    // Sidebar and lesson selection in prototype
+    const state={idx:0,xp:0,level:1,streak:0};
+    function updateSidebar(){
+      document.getElementById('streak').textContent=state.streak;
+      document.getElementById('level').textContent=state.level;
+      document.getElementById('xp').textContent=state.xp;
+      const pct=Math.round((state.idx/lessons.length)*100);
+      document.getElementById('progressBar').style.width=pct+'%';
+      const list=document.getElementById('lessonList');list.innerHTML='';
+      lessons.forEach((l,i)=>{
+        const li=document.createElement('li');
+        const btn=document.createElement('button');btn.className='btn';btn.style.width='100%';btn.textContent=(i+1)+'. '+l.title;btn.onclick=()=>{goLesson(i);};
+        li.appendChild(btn);list.appendChild(li);
+      });
+    }
+    function goLesson(i){
+      state.idx=i;
+      const l=lessons[i];
+      document.getElementById('taskTitle').textContent=l.title;
+      document.getElementById('taskDesc').textContent=l.task;
+      document.getElementById('constraintsArea').innerHTML=l.constraints.map(c=>`<span class='pill'>${c}</span>`).join('');
+      document.getElementById('promptInput').value='Rewrite: '+l.starter+'\n\nConstraints: '+l.constraints.join(', ');
+      document.getElementById('goldOutput').textContent=l.gold;
+      document.getElementById('modelOutput').textContent='';
+      document.getElementById('scoreLine').textContent='—';
+      document.getElementById('explainList').innerHTML='';
+      updateSidebar();
+    }
+    function simulate(prompt){
+      const lower=(prompt||'').toLowerCase();
+      if(lower.includes('json')) return '{"steps":["Step A","Step B","Step C"]}';
+      if(lower.includes('list')||lower.includes('three')||lower.includes('3')) return '1) First\n2) Second\n3) Third';
+      if(lower.includes('bard')) return 'Hear ye! The beans are ground fair and fine.\nWater heats and aromas entwine.\nSteep and pour—courage in thy cup!';
+      return 'This is a simple response. Try adding clearer constraints!';
+    }
+    function scoreOutput(out){
+      const l=lessons[state.idx];let score=0;const explanations=[];
+      const lines=out.trim().split(/\n+/);
+      if(l.id==='b1'){
+        const ok1=/^\s*1\)/m.test(out)&&/\b2\)/m.test(out)&&/\b3\)/m.test(out);if(ok1){score++;explanations.push('✅ Uses numbered list');}else{explanations.push('❌ Missing numbered list');}
+        const ok2=lines.length===3;if(ok2){score++;explanations.push('✅ Contains exactly 3 lines');}else{explanations.push('❌ Should contain 3 lines');}
+      } else if(l.id==='b2'){
+        const ok1=/(ye|thy|thee|bard|minstrel)/i.test(out);if(ok1){score++;explanations.push('✅ Bardic diction');}else{explanations.push('❌ Not bardic tone');}
+        const ok2=lines.length>=2 && lines.length<=4;if(ok2){score++;explanations.push('✅ 2–4 lines');}else{explanations.push('❌ Must be 2–4 lines');}
+      } else {
+        try{JSON.parse(out);score++;explanations.push('✅ Valid JSON');}catch(e){explanations.push('❌ Invalid JSON');}
+      }
+      const pct=Math.round((score/2)*100);
+      return {pct,explanations};
+    }
+    document.getElementById('runBtn').onclick=()=>{
+      const p=document.getElementById('promptInput').value;
+      const out=simulate(p);
+      document.getElementById('modelOutput').textContent=out;
+    };
+    document.getElementById('scoreBtn').onclick=()=>{
+      if(!document.getElementById('modelOutput').textContent.trim()) document.getElementById('runBtn').click();
+      const res=scoreOutput(document.getElementById('modelOutput').textContent);
+      document.getElementById('scoreLine').textContent=res.pct+'%';
+      document.getElementById('explainList').innerHTML=res.explanations.map(l=>'<li>'+l+'</li>').join('');
+      const gain=res.pct>=80?20:res.pct>=50?10:5;
+      state.xp+=gain;
+      state.level=Math.floor(state.xp/100)+1;
+      state.streak+=1;
+      updateSidebar();
+    };
+    document.getElementById('nextBtn').onclick=()=>{
+      goLesson((state.idx+1)%lessons.length);
+    };
+    document.getElementById('resetBtn').onclick=()=>{
+      goLesson(state.idx);
+    };
+    document.addEventListener('keydown',(e)=>{
+      if((e.ctrlKey||e.metaKey) && e.key==='Enter'){
+        e.preventDefault();document.getElementById('runBtn').click();
+      }
+    });
+    updateSidebar();
+    goLesson(0);
+  </script>
+</body>
+</html>
